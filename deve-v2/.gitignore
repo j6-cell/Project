@@ -1,0 +1,8 @@
+node_modules/
+renderer/node_modules/
+renderer/dist/
+android/.gradle/
+android/local.properties
+server/.env
+*.log
+

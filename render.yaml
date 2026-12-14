@@ -1,0 +1,81 @@
+services:
+  - type: web
+    name: deve-ai-mcp-server
+    runtime: node
+    plan: free
+    rootDir: deve-v2/server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: SERVER_API_TOKEN
+        generateValue: true
+      - key: APP_ORIGINS
+        value: capacitor://localhost,https://localhost,http://localhost:5173
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODELS
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODELS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODELS
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODELS
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: DEEPSEEK_MODELS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODELS
+        sync: false
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: MISTRAL_MODELS
+        sync: false
+      - key: XAI_API_KEY
+        sync: false
+      - key: XAI_MODELS
+        sync: false
+      - key: QWEN_API_KEY
+        sync: false
+      - key: QWEN_MODELS
+        sync: false
+      - key: TOGETHER_API_KEY
+        sync: false
+      - key: TOGETHER_MODELS
+        sync: false
+      - key: FIREWORKS_API_KEY
+        sync: false
+      - key: FIREWORKS_MODELS
+        sync: false
+      - key: CEREBRAS_API_KEY
+        sync: false
+      - key: CEREBRAS_MODELS
+        sync: false
+      - key: DEEPINFRA_API_KEY
+        sync: false
+      - key: DEEPINFRA_MODELS
+        sync: false
+      - key: PERPLEXITY_API_KEY
+        sync: false
+      - key: PERPLEXITY_MODELS
+        sync: false
+      - key: CUSTOM_API_KEY
+        sync: false
+      - key: CUSTOM_API_BASE_URL
+        sync: false
+      - key: CUSTOM_MODELS
+        sync: false
+      - key: COUNCIL_MODELS_JSON
+        sync: false
+

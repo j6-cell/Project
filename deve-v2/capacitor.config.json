@@ -1,0 +1,9 @@
+{
+  "appId": "com.deve.ai",
+  "appName": "D.E.V.E AI",
+  "webDir": "renderer/dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
+

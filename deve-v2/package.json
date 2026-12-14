@@ -1,0 +1,20 @@
+{
+  "name": "deve-android",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "web:build": "pnpm --dir renderer run build",
+    "android:add": "cap add android",
+    "android:sync": "pnpm run web:build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1"
+  }
+}
+
