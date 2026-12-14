@@ -1,0 +1,65 @@
+name: Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - codex/android-ai-server
+    paths:
+      - 'deve-v2/**'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build installable APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deve-v2
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 11.25.0
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools,platforms;android-36,build-tools;36.0.0
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the app and Android project
+        run: |
+          pnpm run web:build
+          pnpm exec cap add android
+          pnpm exec cap sync android
+          bash ./android/gradlew --no-daemon assembleDebug
+
+      - name: Publish APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: D.E.V.E-Android-APK
+          path: deve-v2/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
