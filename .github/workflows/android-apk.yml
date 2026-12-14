@@ -53,7 +53,7 @@ jobs:
           pnpm run web:build
           pnpm exec cap add android
           pnpm exec cap sync android
-          bash ./android/gradlew --no-daemon assembleDebug
+          bash ./android/gradlew -p ./android --no-daemon assembleDebug
 
       - name: Publish APK artifact
         uses: actions/upload-artifact@v7
