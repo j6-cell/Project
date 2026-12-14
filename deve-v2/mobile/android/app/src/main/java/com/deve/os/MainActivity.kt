@@ -332,8 +332,10 @@ class MainActivity : Activity() {
             if (checkSelfPermission(android.Manifest.permission.READ_CONTACTS) != android.content.pm.PackageManager.PERMISSION_GRANTED) return "[]"
             try {
                 val seen = HashSet<String>()
-                val P = android.provider.ContactsContract.CommonDataKinds.Phone
-                contentResolver.query(P.CONTENT_URI, arrayOf(P.DISPLAY_NAME, P.NUMBER), null, null, null)?.use { c ->
+                val phoneUri = android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI
+                val displayName = android.provider.ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME
+                val phoneNumber = android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER
+                contentResolver.query(phoneUri, arrayOf(displayName, phoneNumber), null, null, null)?.use { c ->
                     while (c.moveToNext() && arr.length() < 1500) {
                         val n = c.getString(0) ?: continue
                         val num = c.getString(1) ?: continue
@@ -471,7 +473,7 @@ class MainActivity : Activity() {
                         this.hint = hint
                         setText(value)
                         inputType = type
-                        singleLine = true
+                        isSingleLine = true
                     }
                     content.addView(input, LinearLayout.LayoutParams(-1, -2))
                     return input
