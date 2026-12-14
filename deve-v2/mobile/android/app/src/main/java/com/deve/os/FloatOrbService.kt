@@ -24,9 +24,9 @@ import android.view.WindowManager
 /** A small draggable orb drawn over other apps. Tap = open DEVE and listen. Hold = hide. */
 class FloatOrbService : Service() {
     companion object {
-        @Volatile var accent: Int = Color.parseColor("#22D3C5")
+        @Volatile var accentColor: Int = Color.parseColor("#22D3C5")
         @Volatile private var inst: FloatOrbService? = null
-        fun setAccent(c: Int) { accent = c; inst?.orb?.postInvalidate() }
+        fun setAccent(c: Int) { accentColor = c; inst?.orb?.postInvalidate() }
     }
 
     private var wm: WindowManager? = null
@@ -106,7 +106,7 @@ class FloatOrbService : Service() {
         override fun onDetachedFromWindow() { anim.cancel(); super.onDetachedFromWindow() }
         override fun onDraw(cv: Canvas) {
             val cx = width / 2f; val cy = height / 2f; val r = width * 0.44f
-            val a = accent
+            val a = accentColor
             core.shader = RadialGradient(cx, cy, r * 0.55f, intArrayOf(a, Color.argb(0, Color.red(a), Color.green(a), Color.blue(a))), null, Shader.TileMode.CLAMP)
             cv.drawCircle(cx, cy, r * 0.55f, core)
             ring.color = a
